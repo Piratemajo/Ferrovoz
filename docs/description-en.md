@@ -1,7 +1,7 @@
 # Ferrovoz: Proximity Voice Chat
 
 **Talk to the players around you, hear them from the right direction, and let the world shape the sound.**
-Ferrovoz is a proximity voice chat for **Minecraft 26.3 and 1.21.1** with a high-performance engine written in **Rust**.
+Ferrovoz is a proximity voice chat for **Minecraft 26.3, 26.2 and 1.21.1** with a high-performance engine written in **Rust**.
 
 It runs as a mod on **Fabric, NeoForge and Forge**, as a plugin on **Paper, Purpur, Folia and Spigot**, and on **Velocity and BungeeCord** proxies. One `.jar` per Minecraft version covers everything.
 
@@ -77,7 +77,7 @@ It runs as a mod on **Fabric, NeoForge and Forge**, as a plugin on **Paper, Purp
 
 ## Installation
 
-**Minecraft 26.3**: `ferrovoz-26.3-<version>.jar` for everything.
+**Minecraft 26.3**: `ferrovoz-26.3-<version>.jar` for everything. **Minecraft 26.2**: `ferrovoz-26.2-<version>.jar`, same platforms.
 
 | Where | Loader | Put the jar in | Also needs |
 |---|---|---|---|

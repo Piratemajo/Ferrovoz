@@ -1,6 +1,6 @@
 # Ferrovoz
 
-Chat de voz de proximidad para **Minecraft 26.3** y **1.21.1** con el motor escrito en **Rust**. Por **Piratemajo**.
+Chat de voz de proximidad para **Minecraft 26.3**, **26.2** y **1.21.1** con el motor escrito en **Rust**. Por **Piratemajo**.
 Un solo `.jar` para todo: mod de **Fabric**, **Quilt**, **NeoForge** o **Forge** (cliente y servidor), plugin de **Paper / Purpur / Folia / Spigot** y plugin de proxy para **Velocity / BungeeCord** y derivados.
 Java solo hace de pegamento con el juego; captura, códec, red, cifrado, mezcla y efectos viven en Rust.
 
@@ -109,6 +109,7 @@ Java solo hace de pegamento con el juego; captura, códec, red, cifrado, mezcla 
 | `mod/src/forge` | Forge (mismo jar) |
 | `mod/src/bukkit` | Plugin de Paper/Purpur/Folia/Spigot (mismo jar) |
 | `mod/src/proxy` | Plugin de Velocity y BungeeCord (mismo jar) |
+| `mod-26.2/` | Minecraft 26.2: solo lo que cambia respecto a 26.3; el resto lo coge de `mod/` (ver [Minecraft 26.2](#minecraft-262)) |
 | `mod-1.21.1/` | Minecraft 1.21.1: solo la capa que habla con el juego; el resto lo coge de `mod/` (ver [Minecraft 1.21.1](#minecraft-1211)) |
 
 ## Compilar
@@ -150,6 +151,22 @@ En cada sistema, desde `native/`: `cargo build --release` (cliente, con audio: e
    ```
    Pasa los tests, compila Windows, compila Linux dentro de WSL (`tools/build-linux.sh`), y hace el jar con todo lo que haya en `mod/natives-prebuilt/`. Al final dice qué plataformas lleva y avisa de las que faltan. `-SinLinux` y `-SinTests` para ir más rápido.
 
+### Minecraft 26.2
+
+`mod-26.2/` es un proyecto de Gradle aparte que comparte con `mod/` **casi todo**: de los 89 archivos del árbol de 26.3 solo tiene copia propia de uno.
+
+La única diferencia entre las dos versiones que afecta al mod es la **entrada**: 26.3 cambió GLFW por SDL, así que `lwjgl-glfw` está en 26.2 y `lwjgl-sdl` en 26.3, y las teclas por defecto se declaran distinto. Por eso `FerrovozClient.java` tiene aquí su copia, con `GLFW.GLFW_KEY_V` en vez de `SDLScancode.SDL_SCANCODE_V` y `InputConstants.Type.KEYSYM` en vez de `KEYBOARD`. Todo lo demás —pantallas, HUD, iconos, red, eventos, `Identifier`, `KeyMapping.Category`— es idéntico y se compila directamente desde `mod/src`.
+
+Se compila con **JDK 25**, el mismo que la 26.3:
+
+```bash
+cd mod-26.2 && ./gradlew build
+```
+
+Sale `mod-26.2/build/libs/ferrovoz-26.2-<versión>.jar`. Los binarios nativos salen de `mod/natives-prebuilt/`, igual que en las otras.
+
+Si añades un archivo propio a `mod-26.2/src`, ponlo también en la lista `OWN_MAIN`/`OWN_CLIENT` de `mod-26.2/build.gradle`, o se compilarán los dos y habrá un choque de clases.
+
 ### Minecraft 1.21.1
 
 `mod-1.21.1/` es un proyecto de Gradle aparte que comparte con `mod/` todo lo que no depende de la versión del juego: el núcleo en Rust, el protocolo, la configuración, `/voz` y sus mensajes, el plugin de Paper y el de proxy. Solo tiene su propia versión de la capa que toca Minecraft (eventos, red, HUD, pantallas, iconos, teclas). La versión del mod es siempre la de `mod/gradle.properties`.
@@ -168,7 +185,7 @@ Si cambias algo de `mod/src` que toca Minecraft (lo que no está en la lista `SH
 
 ## Publicar una versión
 
-Las versiones se publican en la pestaña [Releases](../../releases) de este repo, con un jar por versión de Minecraft (26.3 y 1.21.1, cada uno con las 5 plataformas), el jar de la API para plugins (`ferrovoz-api-X.Y.Z.jar`, con fuentes y javadoc), los `.sha256` y las notas de `CHANGELOG.md`.
+Las versiones se publican en la pestaña [Releases](../../releases) de este repo, con un jar por versión de Minecraft (26.3, 26.2 y 1.21.1, cada uno con las 5 plataformas), el jar de la API para plugins (`ferrovoz-api-X.Y.Z.jar`, con fuentes y javadoc), los `.sha256` y las notas de `CHANGELOG.md`.
 
 1. Sube `mod_version` en `mod/gradle.properties` y `version` en `native/Cargo.toml`.
 2. Añade su sección `## [X.Y.Z]` en `CHANGELOG.md`.

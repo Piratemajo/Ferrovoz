@@ -1,7 +1,7 @@
 # Ferrovoz: chat de voz de proximidad
 
 **Habla con quien tengas cerca, óyelo desde donde está y deja que el mundo cambie cómo suena.**
-Ferrovoz es un chat de voz de proximidad para **Minecraft 26.3 y 1.21.1** con un motor de alto rendimiento escrito en **Rust**.
+Ferrovoz es un chat de voz de proximidad para **Minecraft 26.3, 26.2 y 1.21.1** con un motor de alto rendimiento escrito en **Rust**.
 
 Funciona como mod de **Fabric, NeoForge y Forge**, como plugin de **Paper, Purpur, Folia y Spigot** y en proxies **Velocity y BungeeCord**. Un solo `.jar` por versión para todo.
 
@@ -77,7 +77,7 @@ Funciona como mod de **Fabric, NeoForge y Forge**, como plugin de **Paper, Purpu
 
 ## Instalación
 
-**Minecraft 26.3**: `ferrovoz-26.3-<versión>.jar` para todo.
+**Minecraft 26.3**: `ferrovoz-26.3-<versión>.jar` para todo. **Minecraft 26.2**: `ferrovoz-26.2-<versión>.jar`, las mismas plataformas.
 
 | Dónde | Cargador | Pon el jar en | Necesita además |
 |---|---|---|---|
