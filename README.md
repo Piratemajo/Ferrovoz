@@ -167,6 +167,8 @@ Sale `mod-26.2/build/libs/ferrovoz-26.2-<versión>.jar`. Los binarios nativos sa
 
 Si añades un archivo propio a `mod-26.2/src`, ponlo también en la lista `OWN_MAIN`/`OWN_CLIENT` de `mod-26.2/build.gradle`, o se compilarán los dos y habrá un choque de clases.
 
+Los descriptores de plataforma sí llevan escrita la versión dentro (`plugin.yml`, `neoforge.mods.toml`, `mods.toml`). Como solo cambia el número, no se duplican: `mod-26.2/build.gradle` los reescribe al compilar. El único recurso con copia propia es `pack.mcmeta`, porque el formato de paquete de 26.2 es 107 y el de 26.3 es 121.
+
 ### Minecraft 1.21.1
 
 `mod-1.21.1/` es un proyecto de Gradle aparte que comparte con `mod/` todo lo que no depende de la versión del juego: el núcleo en Rust, el protocolo, la configuración, `/voz` y sus mensajes, el plugin de Paper y el de proxy. Solo tiene su propia versión de la capa que toca Minecraft (eventos, red, HUD, pantallas, iconos, teclas). La versión del mod es siempre la de `mod/gradle.properties`.

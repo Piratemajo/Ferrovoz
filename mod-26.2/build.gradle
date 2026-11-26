@@ -73,7 +73,7 @@ repositories {
 def OWN_MAIN = [].collect { "dev/ferrovoz/${it}.java".toString() }
 def OWN_CLIENT = ['FerrovozClient'].collect { "dev/ferrovoz/client/${it}.java".toString() }
 // Recursos de ../mod que no valen aquí (este árbol tiene su propia versión).
-def NOT_SHARED_RESOURCES = ['fabric.mod.json']
+def NOT_SHARED_RESOURCES = ['fabric.mod.json', 'pack.mcmeta']
 
 // Añade root a set, menos los archivos de los que este árbol tiene su propia copia.
 def addShared = { SourceDirectorySet set, File root, List<String> own ->
@@ -175,10 +175,16 @@ dependencies {
     forgeCompileOnly("net.minecraftforge:mergetool-api:${project.forge_mergetool_version}") { transitive = false }
 }
 
+// Los descriptores de ../mod llevan escrita la versión de 26.3. Se reescriben al
+// vuelo en vez de duplicar el archivo, así siguen teniendo una sola copia.
 processNeoforgeResources {
     inputs.property 'version', project.version
     filesMatching('META-INF/neoforge.mods.toml') {
         expand 'version': inputs.properties.version
+        filter { String line ->
+            line.replace('[26.3,26.4)', '[26.2,26.3)')   // Minecraft
+                .replace('versionRange="[26.3,)"', 'versionRange="[26.2,)"')  // NeoForge
+        }
     }
 }
 
@@ -193,6 +199,10 @@ processForgeResources {
     inputs.property 'version', project.version
     filesMatching('META-INF/mods.toml') {
         expand 'version': inputs.properties.version
+        filter { String line ->
+            line.replace('[26.3,26.4)', '[26.2,26.3)')   // Minecraft
+                .replace('versionRange="[66,)"', 'versionRange="[65,)"')  // Forge
+        }
     }
 }
 
@@ -200,6 +210,10 @@ processBukkitResources {
     inputs.property 'version', project.version
     filesMatching('plugin.yml') {
         expand 'version': inputs.properties.version
+        // Paper no carga un plugin con un api-version más nuevo que el servidor.
+        filter { String line ->
+            line.startsWith('api-version:') ? "api-version: '${project.minecraft_version}'" : line
+        }
     }
 }
 
